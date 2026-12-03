@@ -18,10 +18,12 @@
         <ul>
             <li th:each="hobby : *{hobbies}">
                 <span th:text="${hobby}"></span>
-                <span th:if="${hobby=='운동'}">(대표취미)</span>
+                <span th:if="${hobby=='운동'}">(대표 취미)</span>
+<!--                <span th:unless="${hobby=='운동'}">(일반 취미)</span>-->
+                <span th:if="${hobby!='운동'}">(일반 취미)</span>
             </li>
-
         </ul>
+        <a th:href="@{/api/articles/{id}(id=*{blogId})}"><span th:text="*{blogId}"></span>번 글보기</a>
     </div>
 <!--    <div>-->
 <!--        <p th:text="${person.name}">이름</p>-->
@@ -35,6 +37,5 @@
 
 <!--        </ul>-->
 <!--    </div>-->
-    <a th:href="@{/api/articles/{id}(id=${person.blogId})}">글보기</a>
 </body>
 </html>
